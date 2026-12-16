@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes révisions DCG</title>
+<meta name="description" content="Planning, cours, exercices, QCM et flashcards pour préparer le DCG.">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DCG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#686868,#a0a0a0);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f5f5f5,#181818);--red:#e4002b;--c:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-stretch:112%;line-height:1.1;margin:1.4em 0 .5em}
+a{color:inherit}button,select,textarea{font:inherit;color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-top:8px solid var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-stretch:118%;font-size:20px;text-decoration:none;white-space:nowrap}
+.sync{font-size:13px;color:var(--mut);margin-inline-start:auto}
+#acct{min-height:40px;padding:6px 14px;font-size:14px}
+.panel{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:16px 0;max-width:560px}
+.panel input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 14px;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;border-radius:999px;color:var(--mut)}
+nav a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+</style>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#semaine">Révisions DCG</a>
+    <span class="sync" id="sync">Progression enregistrée sur cet appareil</span>
+    <button class="btn" id="acct" hidden>Se connecter</button>
+  </div>
+  <nav class="wrap" id="nav" aria-label="Sections"></nav>
+</header>
+
+<style>
+main{padding-bottom:80px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:end;padding-block:28px 24px;border-bottom:3px solid var(--ink)}
+.num{font-size:clamp(110px,22vw,220px);font-weight:800;font-stretch:125%;line-height:.8;letter-spacing:-.04em}
+.hero h1{font-size:clamp(28px,4.5vw,48px);margin:0 0 8px}
+.meta{color:var(--mut);margin:0}
+.wknav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.btn{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.bar b{display:block;height:100%;background:var(--red);border-radius:6px;transition:width .3s}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px;margin:20px 0 0;font-size:15px}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
+.day h3{margin:10px 0 0;font-size:20px}
+.day.today h3{color:var(--red)}
+.day small{display:block;color:var(--mut);font-weight:400;font-size:13px;margin-top:4px}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
+.task+.task{border-top:1px dashed var(--line)}
+.ck{appearance:none;width:30px;height:30px;margin:7px;border:2px solid var(--c);border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.ck:checked{background:var(--c)}
+.ck:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.task.done .lbl{text-decoration:line-through;color:var(--mut)}
+.lbl{font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--c)}
+.go{font-size:14px;white-space:nowrap;text-decoration:none;padding:10px 4px;font-weight:600}
+@media(max-width:640px){.day{grid-template-columns:1fr;gap:4px}.day h3{margin:0}.day small{display:inline;margin-left:8px}}
+</style>
+<div class="wrap" id="login"></div>
+<main id="view" class="wrap"></main>
+
+<style>
+.band{background:var(--c);color:#fff;margin-inline:calc(-1 * clamp(16px,4vw,40px));padding:28px clamp(16px,4vw,40px) 0}
+.band h1{font-size:clamp(34px,6vw,56px);margin:4px 0 6px;color:#fff}
+.band p{margin:0;opacity:.9}
+.band .btn{border-color:#fff;color:#fff}
+.band select{background:transparent;border:1.5px solid #fff;border-radius:999px;color:#fff;padding:9px 14px;min-height:44px;font-size:16px}
+.band select option{color:#111}
+.bandrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:12px 16px;min-height:44px;text-decoration:none;font-weight:700;color:#fff;opacity:.8;border-radius:10px 10px 0 0}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--c);opacity:1}
+.prose{max-width:760px;padding-top:12px}
+.prose h2{font-size:clamp(26px,3.5vw,34px)}
+.prose h3{font-size:21px;color:var(--c)}
+.prose h4{font-size:17px}
+.prose table{border-collapse:collapse;width:100%;margin:12px 0}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+.prose th{font-weight:700;border-bottom:2px solid var(--ink)}
+.prose blockquote{margin:16px 0;padding:4px 18px;border-inline-start:4px solid var(--c);background:var(--soft);border-radius:0 10px 10px 0}
+.prose li{margin:4px 0}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:4px 20px 20px;margin:20px 0;max-width:820px}
+.card h3{margin-top:16px;color:var(--c)}
+.dur{color:var(--mut);font-size:14px;font-weight:400;margin-left:8px}
+textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:16px;background:var(--bg);resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sol{border-top:2px solid var(--c);margin-top:16px;padding-top:4px}
+.ai{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:12px;font-size:15px}
+.ai:empty{display:none}
+.saved{font-size:13px;color:var(--mut);align-self:center}
+</style>
+
+<style>
+.q{border-bottom:1px solid var(--line);padding:14px 0}
+.q p{font-weight:700;margin:0 0 8px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:none;border-radius:10px;padding:10px 14px;min-height:44px;margin:6px 0;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.opt.good{border-color:#1a8f4b;background:color-mix(in srgb,#1a8f4b 14%,transparent)}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.exp{font-size:14px;color:var(--mut);margin:6px 0 0}
+.score{font-size:clamp(40px,8vw,72px);font-weight:800;font-stretch:125%;color:var(--c);line-height:1}
+.flash{perspective:1000px;max-width:520px;margin:12px 0}
+.fc{position:relative;height:220px;cursor:pointer;transform-style:preserve-3d;transition:transform .45s;border:0;background:none;width:100%;padding:0}
+.fc.on{transform:rotateY(180deg)}
+.fc div{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:24px;text-align:center;font-size:20px;font-weight:700}
+.fc .f{background:var(--c);color:#fff;font-stretch:112%}
+.fc .b{background:var(--soft);transform:rotateY(180deg);font-weight:500;font-size:18px;border:2px solid var(--c)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.acq{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);max-width:760px}
+.acq label{cursor:pointer}
+.subj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0}
+.sc{border-top:6px solid var(--c);background:var(--soft);border-radius:0 0 14px 14px;padding:14px 18px 18px}
+.sc h3{margin:0 0 10px;color:var(--c)}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:3px 0}
+.kv b{font-variant-numeric:tabular-nums}
+.weak{list-style:none;padding:0;max-width:820px}
+.weak li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.weak .tag{min-width:96px}
+.empty{color:var(--mut)}
+</style>
+
+<script src="config.js"></script>
+<script src="content.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const D = window.DCG;
+const SUBJ = Object.fromEntries(D.subjects.map(s => [s.id, s]));
+const TABS = [["cours","Cours"],["exercices","Exercices"],["tests","Tests"],["fiche","Fiche"],["acquis","Acquis"]];
+const WEEKS = Object.keys(D.weeks).map(Number).sort((a,b)=>a-b);
+const LK = "dcg-state-v1";
+let S = {}, sb = null, session = null;
+let viewWeek = null, subjWeek = {}, qsel = {}, fc = {};
+try { S = JSON.parse(localStorage.getItem(LK) || "{}") || {}; } catch (e) { S = {}; }
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+
+function md(src) {
+  const L = src.split("\n"); let h = "", i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,4}) (.*)/))) { const n = Math.min(m[1].length + 1, 4); h += `<h${n}>${inl(m[2])}</h${n}>`; i++; continue; }
+    if (l.startsWith("|")) {
+      const rows = []; while (i < L.length && L[i].startsWith("|")) { rows.push(L[i]); i++; }
+      const cells = r => r.trim().replace(/^\||\|$/g,"").split("|").map(c => c.trim());
+      const body = rows.filter(r => !/^\|\s*-/.test(r));
+      h += `<div class="scroll"><table><thead><tr>${cells(body[0]).map(c=>`<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${body.slice(1).map(r=>`<tr>${cells(r).map(c=>`<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      continue;
+    }
+    if (l.startsWith(">")) {
+      const q = []; while (i < L.length && L[i].startsWith(">")) { q.push(L[i].replace(/^> ?/,"")); i++; }
+      h += `<blockquote>${md(q.join("\n"))}</blockquote>`; continue;
+    }
+    if (/^\s*([-*]|\d+\.) /.test(l)) {
+      const ord = /^\s*\d+\./.test(l); const items = [];
+      while (i < L.length && /^\s*([-*]|\d+\.) /.test(L[i])) { items.push(L[i].replace(/^\s*([-*]|\d+\.) /,"")); i++; }
+      const st = ord ? (l.match(/(\d+)\./)[1]) : 1;
+      h += ord ? `<ol start="${st}">` : "<ul>"; h += items.map(x=>`<li>${inl(x)}</li>`).join(""); h += ord ? "</ol>" : "</ul>"; continue;
+    }
+    const p = []; while (i < L.length && L[i].trim() && !/^(#|\||>|\s*([-*]|\d+\.) )/.test(L[i])) { p.push(L[i]); i++; }
+    h += `<p>${inl(p.join(" "))}</p>`;
+  }
+  return h;
+}
+
+function today() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function startDate() { const [y,m,d] = D.start.split("-").map(Number); return new Date(y, m-1, d); }
+function currentWeek() { const n = Math.floor((today() - startDate()) / 864e5 / 7) + 1; return n; }
+function weekDates(n) { const a = new Date(startDate()); a.setDate(a.getDate() + (n-1)*7); const b = new Date(a); b.setDate(b.getDate()+6); return [a,b]; }
+const fmt = (d, o) => d.toLocaleDateString("fr-FR", o || { day: "numeric", month: "long" });
+const clampWeek = n => WEEKS.includes(n) ? n : (n > WEEKS[WEEKS.length-1] ? WEEKS[WEEKS.length-1] : WEEKS[0]);
+const mins = m => m >= 60 ? `${Math.floor(m/60)} h${m%60 ? " " + String(m%60).padStart(2,"0") : ""}` : `${m} min`;
+
+function saveLocal() { try { localStorage.setItem(LK, JSON.stringify(S)); } catch (e) {} }
+function put(k, v, quiet) {
+  S[k] = v; saveLocal();
+  if (sb && session) sb.from("progress").upsert({ user_id: session.user.id, key: k, value: v, updated_at: new Date().toISOString() }).then(({ error }) => { if (error) setSync("err"); });
+  if (!quiet) render();
+}
+const on = k => !!(S[k] && S[k].v);
+
+function setSync(mode) {
+  const el = document.getElementById("sync");
+  el.textContent = mode === "db" ? "Synchronisé · " + session.user.email : mode === "err" ? "Synchronisation impossible, réessaie plus tard" : mode === "busy" ? "Synchronisation…" : "Progression enregistrée sur cet appareil";
+}
+
+function nav(cur) {
+  const items = [["semaine","Ma semaine","#111"], ...D.subjects.map(s=>[s.id,s.name,s.color]), ["progression","Progression","#111"]];
+  document.getElementById("nav").innerHTML = items.map(([id,l,c]) => `<a href="#${id}" style="--c:${c}" ${cur===id?'aria-current="page"':""}>${id!=="semaine"&&id!=="progression"?"<i></i>":""}${l}</a>`).join("");
+}
+
+function route() {
+  const h = location.hash.slice(1) || "semaine";
+  if (h === "semaine" || h === "progression") return { v: h };
+  const [sid, tab] = h.split("-");
+  if (SUBJ[sid]) return { v: "subj", sid, tab: TABS.some(t=>t[0]===tab) ? tab : "cours" };
+  return { v: "semaine" };
+}
+
+function render(fromSync) {
+  const a = document.activeElement;
+  if (fromSync && a && a.tagName === "TEXTAREA") return;
+  const r = route(); nav(r.v === "subj" ? r.sid : r.v);
+  const el = document.getElementById("view");
+  el.innerHTML = r.v === "semaine" ? weekView() : r.v === "progression" ? progView() : subjView(r.sid, r.tab);
+}
+
+/* ---------- Ma semaine ---------- */
+function weekView() {
+  const cw = currentWeek();
+  if (viewWeek === null) viewWeek = clampWeek(cw);
+  const n = viewWeek, w = D.weeks[n], [a, b] = weekDates(n);
+  const all = w.days.flatMap(d => d.tasks), done = all.filter(t => on("task_" + t.id));
+  const tot = all.reduce((s,t)=>s+t.min,0), dm = done.reduce((s,t)=>s+t.min,0);
+  const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+  const i = WEEKS.indexOf(n);
+  const status = cw < 1 && n === 1 ? `Commence le ${fmt(startDate(), {weekday:"long", day:"numeric", month:"long"})}` : n === cw ? "Semaine en cours" : n < cw ? "Semaine passée" : "Semaine à venir";
+  const t = today();
+  return `<section class="hero">
+    <div class="num" aria-hidden="true">${n}</div>
+    <div>
+      <p class="meta">${status} · du ${fmt(a)} au ${fmt(b, {day:"numeric", month:"long", year:"numeric"})}</p>
+      <h1>${esc(w.title)}</h1>
+      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement de la semaine"><b style="width:${pct}%"></b></div>
+      <p class="meta"><strong style="color:var(--ink)">${done.length} / ${all.length} séances</strong> · ${mins(dm)} sur ${mins(tot)}</p>
+      <div class="wknav">
+        <button class="btn" data-wk="${WEEKS[i-1]||""}" ${i>0?"":"disabled"}>← Semaine précédente</button>
+        <button class="btn" data-wk="${WEEKS[i+1]||""}" ${i<WEEKS.length-1?"":"disabled"}>Semaine suivante →</button>
+        <a class="btn" href="${D.programme}" target="_blank" rel="noopener">Programme des 6 mois ↗</a>
+      </div>
+    </div>
+  </section>
+  ${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}
+  ${w.days.map((d, k) => { const dd = new Date(a); dd.setDate(dd.getDate()+k); const isT = +dd === +t;
+    return `<div class="day ${isT?"today":""}"><h3>${d.d}<small>${isT?"Aujourd'hui · ":""}${fmt(dd)}</small></h3><div>${d.tasks.map(tk => { const s = SUBJ[tk.s], k2 = "task_" + tk.id, c = on(k2);
+      return `<div class="task ${c?"done":""}" style="--c:${s.color}"><input type="checkbox" class="ck" id="${k2}" data-k="${k2}" ${c?"checked":""} aria-label="Séance faite : ${esc(tk.label)}"><label for="${k2}"><span class="tag">${s.name}</span> <span class="dur">${mins(tk.min)}</span><br><span class="lbl">${esc(tk.label)}</span></label><a class="go" href="#${tk.s}-${tk.tab}" data-sw="${tk.s}:${n}">Ouvrir →</a></div>`; }).join("")}</div></div>`; }).join("")}
+  ${WEEKS[WEEKS.length-1] === n ? `<p class="note">La semaine ${n+1} n'est pas encore prête. Écris « semaine ${n+1} » à Claude dans la conversation pour la recevoir.</p>` : ""}`;
+}
+
+/* ---------- Matière ---------- */
+function subjView(sid, tab) {
+  const s = SUBJ[sid];
+  const avail = WEEKS.filter(n => D.content[sid] && D.content[sid][n]);
+  if (!subjWeek[sid]) subjWeek[sid] = avail.includes(clampWeek(currentWeek())) ? clampWeek(currentWeek()) : avail[avail.length-1];
+  const n = subjWeek[sid], C = D.content[sid][n];
+  document.documentElement.style.setProperty("--c", s.color);
+  const head = `<section class="band" style="--c:${s.color}">
+    <p>${s.ue} · Semaine ${n}</p>
+    <h1>${s.name}</h1>
+    <div class="bandrow">
+      ${avail.length > 1 ? `<select id="wsel" aria-label="Choisir la semaine">${avail.map(x=>`<option value="${x}" ${x===n?"selected":""}>Semaine ${x}</option>`).join("")}</select>` : ""}
+      <a class="btn" href="${s.doc}" target="_blank" rel="noopener">Ouvrir le document pour annoter ↗</a>
+    </div>
+    <div class="tabs">${TABS.map(([id,l]) => `<a href="#${sid}-${id}" ${id===tab?'aria-current="page"':""}>${l}</a>`).join("")}</div>
+  </section>`;
+  let body = "";
+  if (tab === "cours") body = `<div class="prose">${md(C.cours)}</div>`;
+  if (tab === "fiche") body = `<div class="prose"><h2>Fiche de révision</h2>${md(C.fiche)}</div>`;
+  if (tab === "exercices") body = C.exercices.map(ex => exCard(sid, ex)).join("");
+  if (tab === "acquis") body = `<div class="prose"><h2>Acquis de la semaine ${n}</h2><p>Coche seulement ce que tu sais faire sans regarder le cours.</p></div>${C.acquis.map(x => { const k = "acq_" + x.id;
+      return `<div class="acq" style="--c:${s.color}"><input type="checkbox" class="ck" id="${k}" data-k="${k}" ${on(k)?"checked":""}><label for="${k}">${esc(x.label)}</label></div>`; }).join("")}`;
+  if (tab === "tests") body = `<div class="split"><div>${qcmView(sid, n, C)}</div><div>${flashView(sid, n, C)}</div></div>`;
+  return head + `<div style="--c:${s.color}">${body}</div>`;
+}
+
+function exCard(sid, ex) {
+  const k = "ans_" + ex.id, v = (S[k] && S[k].text) || "";
+  return `<article class="card"><h3>${esc(ex.titre)}<span class="dur">${esc(ex.duree)}</span></h3>
+    <div class="prose">${md(ex.enonce)}</div>
+    <label for="${k}" style="font-weight:700;display:block;margin:12px 0 6px">Ta réponse</label>
+    <textarea id="${k}" data-ans="${k}" placeholder="Écris ta réponse ici. Elle est enregistrée automatiquement.">${esc(v)}</textarea>
+    <div class="row">
+      <button class="btn" data-sol="${ex.id}">Voir le corrigé</button>
+      <button class="btn fill" data-ai="${ex.id}" data-s="${sid}">Faire corriger par Claude ↗</button>
+      <span class="saved" id="sv_${ex.id}"></span>
+    </div>
+    <div class="ai" id="ai_${ex.id}" aria-live="polite"></div>
+    <div class="sol prose" id="sol_${ex.id}" hidden><h4>Corrigé</h4>${md(ex.corrige)}</div>
+  </article>`;
+}
+
+function qcmView(sid, n, C) {
+  const key = "qcm_" + sid + "-w" + n, res = S[key], sel = qsel[key] || {}, checked = sel.__done;
+  const score = checked ? C.qcm.filter(q => sel[q.id] === q.a).length : null;
+  return `<h2>QCM</h2>
+    ${res ? `<p class="meta">Dernier score enregistré : <strong style="color:var(--ink)">${res.score} / ${res.total}</strong></p>` : `<p class="meta">${C.qcm.length} questions, corrigées immédiatement.</p>`}
+    ${checked ? `<div class="score">${score} / ${C.qcm.length}</div>` : ""}
+    ${C.qcm.map((q, qi) => `<div class="q"><p>${qi+1}. ${esc(q.q)}</p>${q.o.map((o, oi) => {
+      let cls = ""; if (checked) { if (oi === q.a) cls = "good"; else if (sel[q.id] === oi) cls = "bad"; }
+      return `<button class="opt ${cls}" data-q="${key}|${q.id}|${oi}" aria-pressed="${sel[q.id]===oi}" ${checked?"disabled":""}>${esc(o)}</button>`; }).join("")}
+      ${checked ? `<p class="exp">${sel[q.id]===q.a?"Juste. ":"À revoir. "}${esc(q.e)}</p>` : ""}</div>`).join("")}
+    <div class="row">${checked ? `<button class="btn" data-qreset="${key}">Recommencer</button>` : `<button class="btn fill" data-qcheck="${key}" data-s="${sid}" data-n="${n}">Valider mes réponses</button>`}</div>`;
+}
+
+function flashView(sid, n, C) {
+  const key = sid + "-w" + n, st = fc[key] || (fc[key] = { i: 0, on: false }), cards = C.cartes, c = cards[st.i];
+  const rev = cards.filter((x, i) => S["card_" + key + "-" + i] && S["card_" + key + "-" + i].v === "revoir").length;
+  const ok = cards.filter((x, i) => S["card_" + key + "-" + i] && S["card_" + key + "-" + i].v === "ok").length;
+  return `<h2>Flashcards</h2>
+    <p class="meta">Carte ${st.i+1} / ${cards.length} · ${ok} sue${ok>1?"s":""} · ${rev} à revoir. Touche la carte pour la retourner.</p>
+    <div class="flash"><button class="fc ${st.on?"on":""}" data-flip="${key}" aria-label="Retourner la carte"><div class="f">${esc(c[0])}</div><div class="b">${esc(c[1])}</div></button></div>
+    <div class="row">
+      <button class="btn" data-card="${key}|${st.i}|revoir">À revoir</button>
+      <button class="btn fill" data-card="${key}|${st.i}|ok">Je savais</button>
+      <button class="btn" data-cnext="${key}|-1" aria-label="Carte précédente">←</button>
+      <button class="btn" data-cnext="${key}|1" aria-label="Carte suivante">→</button>
+    </div>`;
+}
+
+/* ---------- Progression ---------- */
+function progView() {
+  const cw = currentWeek(), weak = [];
+  const cards = D.subjects.map(s => {
+    const ws = WEEKS.filter(n => D.content[s.id] && D.content[s.id][n]);
+    let acq = 0, acqT = 0, rev = 0, last = null;
+    ws.forEach(n => {
+      const C = D.content[s.id][n];
+      C.acquis.forEach(x => { acqT++; if (on("acq_" + x.id)) acq++; else if (n < cw) weak.push({ s, t: "Acquis non validé", l: x.label, h: `#${s.id}-acquis`, n }); });
+      const r = S["qcm_" + s.id + "-w" + n];
+      if (r) { last = { ...r, n }; (r.wrong || []).forEach(id => { const q = C.qcm.find(z => z.id === id); if (q) weak.push({ s, t: "QCM · " + q.tag, l: q.q, h: `#${s.id}-tests`, n }); }); }
+      C.cartes.forEach((c, i) => { const v = S["card_" + s.id + "-w" + n + "-" + i]; if (v && v.v === "revoir") { rev++; weak.push({ s, t: "Flashcard", l: c[0], h: `#${s.id}-tests`, n }); } });
+    });
+    const p = acqT ? Math.round(acq / acqT * 100) : 0;
+    return `<div class="sc" style="--c:${s.color}"><h3>${s.name}</h3>
+      <div class="bar"><b style="width:${p}%;background:var(--c)"></b></div>
+      <div class="kv"><span>Acquis validés</span><b>${acq} / ${acqT}</b></div>
+      <div class="kv"><span>Dernier QCM</span><b>${last ? `${last.score} / ${last.total} (sem. ${last.n})` : "pas encore fait"}</b></div>
+      <div class="kv"><span>Flashcards à revoir</span><b>${rev}</b></div></div>`;
+  }).join("");
+  return `<section class="hero" style="grid-template-columns:1fr"><div><p class="meta">Tous les acquis, scores et points faibles au même endroit</p><h1>Ma progression</h1></div></section>
+    <div class="subj">${cards}</div>
+    <h2>Points faibles à retravailler</h2>
+    ${weak.length ? `<ul class="weak">${weak.map(x => `<li style="--c:${x.s.color}"><span class="tag">${x.s.name}</span><span><strong>${esc(x.t)}</strong> · sem. ${x.n}<br>${esc(x.l)}</span><a class="go" href="${x.h}">Revoir →</a></li>`).join("")}</ul>`
+      : `<p class="empty">Rien pour l'instant. Les erreurs aux QCM, les flashcards marquées « à revoir » et les acquis non cochés des semaines passées apparaîtront ici.</p>`}`;
+}
+
+/* ---------- Claude ---------- */
+async function correct(exId, sid, btn) {
+  const s = SUBJ[sid]; let ex = null;
+  for (const n of WEEKS) { const C = D.content[sid][n]; if (C) ex = ex || C.exercices.find(e => e.id === exId); }
+  const ta = document.querySelector(`[data-ans="ans_${exId}"]`), out = document.getElementById("ai_" + exId);
+  const ans = ta ? ta.value.trim() : "";
+  if (!ans) { out.textContent = "Écris d'abord ta réponse dans le cadre au-dessus."; return; }
+  btn.disabled = true;
+  const prompt = `Tu corriges le travail d'un étudiant débutant qui prépare seul le DCG (diplôme de comptabilité et de gestion), matière : ${s.name} (${s.ue}).
+Sois bienveillant mais exigeant, comme un bon professeur. Réponds en français${sid === "anglais" ? ", et pour une production écrite en anglais corrige aussi les fautes d'anglais en citant la forme correcte" : ""}.
+Format : texte brut sans markdown, 200 mots maximum, dans cet ordre :
+Note : x/10
+Ce qui est juste : …
+Erreurs à corriger : … (explique pourquoi)
+Pour progresser : un conseil concret.
+
+ÉNONCÉ :
+${ex.enonce}
+
+CORRIGÉ DE RÉFÉRENCE (ne le recopie pas en entier, sers-t'en pour juger) :
+${ex.corrige}
+
+RÉPONSE DE L'ÉTUDIANT :
+${ans}`;
+  let copied = false;
+  try { await navigator.clipboard.writeText(prompt); copied = true; } catch (e) {}
+  window.open("https://claude.ai/new?q=" + encodeURIComponent(prompt), "_blank", "noopener");
+  out.textContent = copied ? "Claude s'ouvre avec ta demande. Si elle n'apparaît pas, colle-la : elle est déjà copiée." : "Claude s'ouvre avec ta demande dans un nouvel onglet.";
+  btn.disabled = false;
+}
+
+/* ---------- Événements ---------- */
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.k) put(t.dataset.k, { v: t.checked, at: Date.now() });
+  if (t.id === "wsel") { const sid = route().sid; subjWeek[sid] = +t.value; render(); }
+});
+let tmr = {};
+document.addEventListener("input", e => {
+  const t = e.target; if (!t.dataset.ans) return;
+  const k = t.dataset.ans, id = k.slice(4);
+  clearTimeout(tmr[k]); tmr[k] = setTimeout(() => { put(k, { text: t.value, at: Date.now() }, true); const s = document.getElementById("sv_" + id); if (s) s.textContent = "Réponse enregistrée"; }, 700);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,a"); if (!b) return;
+  const d = b.dataset;
+  if (d.wk) { viewWeek = +d.wk; render(); }
+  if (d.sw) { const [s, n] = d.sw.split(":"); subjWeek[s] = +n; }
+  if (d.sol) { const el = document.getElementById("sol_" + d.sol); el.hidden = !el.hidden; b.textContent = el.hidden ? "Voir le corrigé" : "Cacher le corrigé"; }
+  if (d.ai) correct(d.ai, d.s, b);
+  if (d.q) { const [key, qid, oi] = d.q.split("|"); (qsel[key] = qsel[key] || {})[qid] = +oi; render(); }
+  if (d.qcheck) {
+    const key = d.qcheck, C = D.content[d.s][+d.n], sel = qsel[key] || {};
+    if (C.qcm.some(q => sel[q.id] === undefined)) { alertMsg(b, "Réponds à toutes les questions avant de valider."); return; }
+    sel.__done = true; qsel[key] = sel;
+    const wrong = C.qcm.filter(q => sel[q.id] !== q.a).map(q => q.id);
+    put(key, { score: C.qcm.length - wrong.length, total: C.qcm.length, wrong, at: Date.now() });
+  }
+  if (d.qreset) { qsel[d.qreset] = {}; render(); }
+  if (d.flip) { fc[d.flip].on = !fc[d.flip].on; b.classList.toggle("on"); }
+  if (d.card) { const [key, i, v] = d.card.split("|"); const st = fc[key]; const len = deck(key).length; st.i = (st.i + 1) % len; st.on = false; put("card_" + key + "-" + i, { v, at: Date.now() }); }
+  if (d.cnext) { const [key, dir] = d.cnext.split("|"); const st = fc[key]; const len = deck(key).length; st.i = (st.i + Number(dir) + len) % len; st.on = false; render(); }
+});
+function deck(key) { const [sid, w] = key.split("-w"); return D.content[sid][+w].cartes; }
+function alertMsg(b, m) { let p = b.parentNode.querySelector(".saved"); if (!p) { p = document.createElement("span"); p.className = "saved"; b.parentNode.appendChild(p); } p.textContent = m; }
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+render();
+
+/* ---------- Synchronisation (Supabase) ---------- */
+const C = window.DCG_CONFIG || {};
+const acct = document.getElementById("acct"), login = document.getElementById("login");
+let showLogin = false, sent = "";
+function loginView() {
+  if (!sb) return;
+  if (session || !showLogin) { login.innerHTML = ""; return; }
+  login.innerHTML = `<form class="panel" id="lf"><strong>Synchroniser ta progression</strong>
+    <p class="meta" style="margin:6px 0 0">Entre ton email : tu reçois un lien de connexion. Ouvre-le sur chaque appareil (téléphone et ordinateur) une seule fois.</p>
+    <label for="em" class="meta" style="display:block;margin-top:10px">Email</label>
+    <input id="em" type="email" autocomplete="email" required>
+    <div class="row"><button class="btn fill" type="submit">Recevoir le lien</button><button class="btn" type="button" id="lc">Annuler</button></div>
+    <p class="meta" id="lm" aria-live="polite"></p></form>`;
+  if (sent) login.querySelector("#lm").textContent = sent;
+}
+function refreshAcct() {
+  if (!sb) return;
+  acct.hidden = false;
+  acct.textContent = session ? "Se déconnecter" : "Se connecter";
+  if (!session) setSync("local");
+  loginView();
+}
+async function pull() {
+  if (!sb || !session) return;
+  setSync("busy");
+  const { data, error } = await sb.from("progress").select("key,value");
+  if (error) { setSync("err"); return; }
+  const remote = {}; data.forEach(r => { remote[r.key] = r.value; });
+  const push = [];
+  for (const k in S) { const l = S[k], r = remote[k]; if (!r || ((l && l.at) || 0) > ((r && r.at) || 0)) { remote[k] = l; push.push({ user_id: session.user.id, key: k, value: l, updated_at: new Date().toISOString() }); } }
+  S = remote; saveLocal();
+  if (push.length) { const { error: e2 } = await sb.from("progress").upsert(push); if (e2) { setSync("err"); render(true); return; } }
+  setSync("db"); render(true);
+}
+if (C.supabaseUrl && C.supabaseKey && window.supabase) {
+  sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
+  sb.auth.onAuthStateChange((ev, s) => { const was = session; session = s; refreshAcct(); if (s && (!was || ev === "SIGNED_IN")) pull(); });
+  sb.auth.getSession().then(({ data }) => { session = data.session; refreshAcct(); if (session) pull(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
+  acct.addEventListener("click", async () => {
+    if (session) { await sb.auth.signOut(); session = null; refreshAcct(); return; }
+    showLogin = !showLogin; sent = ""; loginView(); const em = document.getElementById("em"); if (em) em.focus();
+  });
+  login.addEventListener("submit", async e => {
+    e.preventDefault(); const email = document.getElementById("em").value.trim(); const m = document.getElementById("lm");
+    m.textContent = "Envoi du lien…";
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+    sent = error ? "L'envoi a échoué : " + error.message : "Lien envoyé à " + email + ". Ouvre l'email sur cet appareil.";
+    m.textContent = sent;
+  });
+  login.addEventListener("click", e => { if (e.target.id === "lc") { showLogin = false; loginView(); } });
+}
+}
+</script>
+</body>
+</html>
